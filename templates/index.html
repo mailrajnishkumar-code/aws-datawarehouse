@@ -1,0 +1,67 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>DB Assessment</title>
+  </head>
+  <body>
+    <h1>Database Assessment Tool</h1>
+
+    <form method="post" action="/assess" enctype="multipart/form-data">
+      <fieldset>
+        <legend>MCP Server</legend>
+        <label>Host: <input name="mcp_host"></label>
+        <label>Port: <input name="mcp_port"></label>
+        <label>API Key: <input name="mcp_api_key"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>SQL Server</legend>
+        <label>Host: <input name="sql_host"></label>
+        <label>Port: <input name="sql_port" value="1433"></label>
+        <label>User: <input name="sql_user"></label>
+        <label>Password: <input name="sql_pass" type="password"></label>
+        <label>Database (optional): <input name="sql_db"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Storage</legend>
+        <label>Type: <select name="storage_type"><option value="local">local</option><option value="s3">s3</option><option value="azure">azure</option></select></label>
+        <div id="local_fields" style="display:none;">
+          <label>Browse Files: <input type="file" name="local_files" multiple accept=".csv,.xls,.xlsx"></label>
+        </div>
+        <div id="s3_fields" style="display:none;">
+          <label>S3 Bucket: <input name="s3_bucket"></label>
+          <label>S3 Key Prefix: <input name="s3_key"></label>
+          <label>S3 Region: <input name="s3_region" value="us-east-1"></label>
+          <label>AWS Access Key: <input name="aws_access_key"></label>
+          <label>AWS Secret Key: <input name="aws_secret_key" type="password"></label>
+        </div>
+        <div id="azure_fields" style="display:none;">
+          <label>Azure Storage Account: <input name="azure_account"></label>
+          <label>Azure Account Key: <input name="azure_key"></label>
+          <label>Azure Container: <input name="azure_container"></label>
+        </div>
+      </fieldset>
+
+      <button type="submit">Run Assessment</button>
+    </form>
+
+    <script>
+      const typeSelect = document.querySelector('select[name="storage_type"]');
+      const localFields = document.getElementById('local_fields');
+      const s3Fields = document.getElementById('s3_fields');
+      const azureFields = document.getElementById('azure_fields');
+
+      function updateFields() {
+        const type = typeSelect.value;
+        localFields.style.display = type === 'local' ? 'block' : 'none';
+        s3Fields.style.display = type === 's3' ? 'block' : 'none';
+        azureFields.style.display = type === 'azure' ? 'block' : 'none';
+      }
+
+      typeSelect.addEventListener('change', updateFields);
+      updateFields(); // initial
+    </script>
+  </body>
+  </html>
